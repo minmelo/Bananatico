@@ -1,0 +1,86 @@
+[gd_scene load_steps=10 format=3 uid="uid://cw5hutcktdk7n"]
+
+[ext_resource type="Script" uid="uid://yiiq0xo777ew" path="res://Cenas/cutscene.gd" id="1_kucq3"]
+[ext_resource type="Texture2D" uid="uid://n3hwaeh8bpgt" path="res://fading forest green.jpg" id="2_2l0h4"]
+[ext_resource type="Texture2D" uid="uid://dofdpq0dyoja" path="res://Assets/macaco/Macaco Com Caderno.png" id="3_16nu6"]
+[ext_resource type="Texture2D" uid="uid://vremxbed0qap" path="res://Assets/1763921318151.png" id="4_4pmig"]
+[ext_resource type="FontFile" uid="uid://bx5j21snlrtwp" path="res://bytebounce/ByteBounce.ttf" id="5_kucq3"]
+[ext_resource type="Script" uid="uid://yc2b7ybxmt0l" path="res://Cenas/bt_cutscene.gd" id="6_s2nl7"]
+[ext_resource type="Texture2D" uid="uid://p170mxiocso3" path="res://Assets/pixil-frame-0 (21).png" id="7_54bu8"]
+[ext_resource type="AudioStream" uid="uid://bovijdh8fculj" path="res://Assets/macaco/Sons/sons/Jak & Daxter Soundtrack - Track 01 - Naughty Dog.mp3" id="8_qg0gj"]
+[ext_resource type="Script" uid="uid://cfe7uk8qux50x" path="res://Cenas/audio_stream_player.gd" id="9_cwr37"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_kucq3")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -2.0
+offset_top = 2.0
+offset_right = 1154.0
+offset_bottom = 651.0
+texture = ExtResource("2_2l0h4")
+
+[node name="MacacoComCaderno" type="Sprite2D" parent="TextureRect"]
+z_index = 1
+position = Vector2(466, 395)
+texture = ExtResource("3_16nu6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(647, 213.5)
+scale = Vector2(0.689583, 0.639063)
+texture = ExtResource("4_4pmig")
+
+[node name="Label" type="Label" parent="Sprite2D"]
+offset_left = -365.438
+offset_top = -136.919
+offset_right = 392.562
+offset_bottom = 28.0807
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_kucq3")
+theme_override_font_sizes/font_size = 27
+text = " 
+Eu moro na floresta desde pequeno, e sempre tive um sonho: estudar! 
+Aprender coisas novas é como descobrir superpoderes, 
+cada coisa que a gente estuda deixa a gente mais forte e mais esperto.
+ 
+Por isso comecei essa aventura!
+"
+
+[node name="Label4" type="Label" parent="Sprite2D"]
+offset_left = -332.085
+offset_top = -168.215
+offset_right = -89.0845
+offset_bottom = -143.215
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_kucq3")
+theme_override_font_sizes/font_size = 35
+text = "Oi! Eu sou o Jorge!"
+
+[node name="BtCutscene" type="Button" parent="."]
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("6_s2nl7")
+
+[node name="Sprite2D" type="Sprite2D" parent="BtCutscene"]
+position = Vector2(975, 513)
+scale = Vector2(2.03, 1.81)
+texture = ExtResource("7_54bu8")
+
+[node name="Label" type="Label" parent="BtCutscene"]
+layout_mode = 0
+offset_left = 922.0
+offset_top = 520.0
+offset_right = 1036.0
+offset_bottom = 552.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_kucq3")
+theme_override_font_sizes/font_size = 30
+text = "CONTINUAR"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_qg0gj")
+autoplay = true
+parameters/looping = false
+script = ExtResource("9_cwr37")
+
+[connection signal="pressed" from="BtCutscene" to="." method="_on_bt_cutscene_pressed"]

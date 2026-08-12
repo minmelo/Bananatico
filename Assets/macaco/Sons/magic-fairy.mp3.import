@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://3wcr1oigfmtc"
+path="res://.godot/imported/magic-fairy.mp3-c0b7bc9ea4fe91e739bfc5c080ebad9b.mp3str"
+
+[deps]
+
+source_file="res://Material freeway/sons/magic-fairy.mp3"
+dest_files=["res://.godot/imported/magic-fairy.mp3-c0b7bc9ea4fe91e739bfc5c080ebad9b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

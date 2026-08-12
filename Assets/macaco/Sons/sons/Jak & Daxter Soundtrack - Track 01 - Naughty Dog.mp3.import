@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bovijdh8fculj"
+path="res://.godot/imported/Jak & Daxter Soundtrack - Track 01 - Naughty Dog.mp3-a386405db3e340b06a12b5c900ee7fac.mp3str"
+
+[deps]
+
+source_file="res://Assets/macaco/Sons/sons/Jak & Daxter Soundtrack - Track 01 - Naughty Dog.mp3"
+dest_files=["res://.godot/imported/Jak & Daxter Soundtrack - Track 01 - Naughty Dog.mp3-a386405db3e340b06a12b5c900ee7fac.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

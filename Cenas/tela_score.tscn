@@ -1,0 +1,104 @@
+[gd_scene load_steps=6 format=3 uid="uid://dq6lfgr8eu2a8"]
+
+[ext_resource type="Script" uid="uid://c1qfrbcov0qy1" path="res://Cenas/tela_score.gd" id="1_l8rc7"]
+[ext_resource type="Theme" uid="uid://doo02k7qmcr5j" path="res://botao.tres" id="2_51gvw"]
+[ext_resource type="Texture2D" uid="uid://cuojum5b433ki" path="res://Assets/macaco/IMG_5806.JPG" id="3_crpvi"]
+[ext_resource type="AudioStream" uid="uid://bovijdh8fculj" path="res://Assets/macaco/Sons/sons/Jak & Daxter Soundtrack - Track 01 - Naughty Dog.mp3" id="4_xcmwf"]
+[ext_resource type="Script" uid="uid://cfe7uk8qux50x" path="res://Cenas/audio_stream_player.gd" id="5_6q6e3"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_51gvw")
+script = ExtResource("1_l8rc7")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("3_crpvi")
+expand_mode = 2
+
+[node name="continuar" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -81.0
+offset_top = -93.0
+offset_right = 77.0
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_51gvw")
+theme_override_font_sizes/font_size = 24
+text = "continuar"
+
+[node name="voltar" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -82.0
+offset_top = -60.0
+offset_right = 76.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_51gvw")
+theme_override_font_sizes/font_size = 24
+text = "voltar"
+
+[node name="nome" type="LineEdit" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.592
+offset_left = -107.0
+offset_top = 178.0
+offset_right = 94.0
+offset_bottom = 165.384
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_51gvw")
+theme_override_font_sizes/font_size = 24
+placeholder_text = "Digite seu nome..."
+alignment = 1
+max_length = 20
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -755.0
+offset_top = 31.0
+offset_right = -406.0
+offset_bottom = -156.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="ScoreList" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_xcmwf")
+autoplay = true
+parameters/looping = false
+script = ExtResource("5_6q6e3")
+
+[connection signal="pressed" from="continuar" to="." method="_on_continuar_pressed"]
+[connection signal="pressed" from="voltar" to="." method="_on_voltar_pressed"]

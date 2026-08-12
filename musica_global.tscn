@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://c62j5weekyraf"]
+
+[ext_resource type="Script" uid="uid://ngspthf461yv" path="res://musica_global.gd" id="1_6or7s"]
+[ext_resource type="AudioStream" uid="uid://bovijdh8fculj" path="res://Assets/macaco/Sons/sons/Jak & Daxter Soundtrack - Track 01 - Naughty Dog.mp3" id="2_cavs4"]
+
+[node name="MusicaGlobal" type="Node" groups=["musica"]]
+script = ExtResource("1_6or7s")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_cavs4")
+parameters/looping = false

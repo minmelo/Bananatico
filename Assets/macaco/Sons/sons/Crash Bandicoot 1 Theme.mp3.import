@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dapi3bdh2r1pu"
+path="res://.godot/imported/Crash Bandicoot 1 Theme.mp3-ec4ee786f3aa120f1b24bcdaebb0308b.mp3str"
+
+[deps]
+
+source_file="res://Assets/macaco/Sons/sons/Crash Bandicoot 1 Theme.mp3"
+dest_files=["res://.godot/imported/Crash Bandicoot 1 Theme.mp3-ec4ee786f3aa120f1b24bcdaebb0308b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

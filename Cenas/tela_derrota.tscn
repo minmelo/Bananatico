@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=3 uid="uid://dl4my0hee36jr"]
+
+[ext_resource type="Script" uid="uid://besaa23swcqeq" path="res://Cenas/tela_derrota.gd" id="1_ou3pq"]
+[ext_resource type="Texture2D" uid="uid://cuojum5b433ki" path="res://Assets/macaco/IMG_5806.JPG" id="2_cu5sd"]
+[ext_resource type="Theme" uid="uid://doo02k7qmcr5j" path="res://botao.tres" id="3_h3fkr"]
+[ext_resource type="Texture2D" uid="uid://bnc6gscauveo7" path="res://Assets/macaco/MacacoTristeMaiadoPqErrouUmaQuestão.png" id="4_r8j1n"]
+[ext_resource type="AudioStream" uid="uid://ca7oktqkbxdhf" path="res://Assets/macaco/Sons/sons/perde.mp3" id="5_h3fkr"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ou3pq")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_cu5sd")
+expand_mode = 2
+
+[node name="recomeçar" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.542
+offset_left = -143.0
+offset_top = 127.0
+offset_right = 150.0
+offset_bottom = 153.784
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_h3fkr")
+theme_override_font_sizes/font_size = 30
+text = "tentar novamente"
+
+[node name="MacacoTristeMaiadoPqErrouUmaQuestão" type="Sprite2D" parent="."]
+position = Vector2(584, 232)
+texture = ExtResource("4_r8j1n")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 328.0
+offset_right = 964.0
+offset_bottom = 357.0
+theme = ExtResource("3_h3fkr")
+text = "Você perdeu esta partida, mas jamais desista.
+ Errando que se aprende, tente mais uma vez."
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_h3fkr")
+autoplay = true
+
+[connection signal="pressed" from="recomeçar" to="." method="_on_recomeçar_pressed"]

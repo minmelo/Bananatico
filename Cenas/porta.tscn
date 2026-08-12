@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://c3ebc10smwmvp"]
+
+[ext_resource type="Script" uid="uid://kem463mhhxrq" path="res://Cenas/porta.gd" id="1_i4fo3"]
+[ext_resource type="Texture2D" uid="uid://c5e6dirqc6umn" path="res://Assets/Sunny-land-forest-files/Sunny-land-forest-files/PNG/environment/props/house.png" id="2_mpfdb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mpfdb"]
+size = Vector2(152, 112)
+
+[node name="Porta" type="Area2D"]
+collision_layer = 4
+script = ExtResource("1_i4fo3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, 14)
+texture = ExtResource("2_mpfdb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 39)
+shape = SubResource("RectangleShape2D_mpfdb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

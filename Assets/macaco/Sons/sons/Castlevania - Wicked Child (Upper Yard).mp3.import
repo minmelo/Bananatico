@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ycc03kl7e8uh"
+path="res://.godot/imported/Castlevania - Wicked Child (Upper Yard).mp3-8c4e0d5822b48a3c540daa6bffe0c941.mp3str"
+
+[deps]
+
+source_file="res://Assets/macaco/Sons/sons/Castlevania - Wicked Child (Upper Yard).mp3"
+dest_files=["res://.godot/imported/Castlevania - Wicked Child (Upper Yard).mp3-8c4e0d5822b48a3c540daa6bffe0c941.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

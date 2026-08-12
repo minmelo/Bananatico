@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b6h0jea1cetb4"]
+
+[ext_resource type="Script" uid="uid://1asi85gqyav5" path="res://cena_soma.gd" id="1_bcywn"]
+
+[node name="CenaSoma" type="Node2D"]
+script = ExtResource("1_bcywn")
+
+[node name="Area2D" type="Area2D" parent="."]

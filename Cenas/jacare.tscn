@@ -1,0 +1,122 @@
+[gd_scene load_steps=11 format=3 uid="uid://bnrclvs7tc41e"]
+
+[ext_resource type="Texture2D" uid="uid://dh6dmgtksikmk" path="res://Assets/macaco/Sprites Do Jacaré/Jacaré Confuso.png" id="1_ef4ym"]
+[ext_resource type="Script" uid="uid://ck11kntl2ld5j" path="res://Cenas/jacare.gd" id="1_qklpw"]
+[ext_resource type="Texture2D" uid="uid://cj4gdmcehw3rf" path="res://Assets/macaco/Sprites Do Jacaré/Jacaré Estático!.png" id="2_qklpw"]
+[ext_resource type="Texture2D" uid="uid://n3hwaeh8bpgt" path="res://fading forest green.jpg" id="4_i5r5q"]
+[ext_resource type="Texture2D" uid="uid://vremxbed0qap" path="res://Assets/1763921318151.png" id="5_6sihw"]
+[ext_resource type="FontFile" uid="uid://bx5j21snlrtwp" path="res://bytebounce/ByteBounce.ttf" id="6_q4tlb"]
+[ext_resource type="Script" uid="uid://b3iv4vorhxq5t" path="res://Cenas/bt_cutscene_2.gd" id="7_885go"]
+[ext_resource type="Texture2D" uid="uid://p170mxiocso3" path="res://Assets/pixil-frame-0 (21).png" id="8_1rofe"]
+[ext_resource type="AudioStream" uid="uid://bovijdh8fculj" path="res://Assets/macaco/Sons/sons/Jak & Daxter Soundtrack - Track 01 - Naughty Dog.mp3" id="9_1rofe"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i5r5q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ef4ym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qklpw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qklpw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_ef4ym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qklpw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_ef4ym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qklpw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="jacare" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qklpw")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -5.0
+offset_right = 1153.0
+offset_bottom = 650.0
+texture = ExtResource("4_i5r5q")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="TextureRect"]
+z_index = 1
+position = Vector2(316, 311)
+sprite_frames = SubResource("SpriteFrames_i5r5q")
+autoplay = "default"
+frame = 1
+frame_progress = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="TextureRect"]
+position = Vector2(606, 184)
+scale = Vector2(0.539583, 0.548437)
+texture = ExtResource("5_6sihw")
+
+[node name="Label" type="Label" parent="TextureRect/Sprite2D"]
+offset_left = -365.0
+offset_top = -124.0
+offset_right = 271.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_q4tlb")
+theme_override_font_sizes/font_size = 40
+text = "Ajude Jorge a acertar as perguntas
+sobre contas matematicas,
+para responder basta bater nos blocos 
+que voce acha que é a resposta certa."
+
+[node name="Label2" type="Label" parent="TextureRect/Sprite2D"]
+offset_left = -333.591
+offset_top = -176.866
+offset_right = 149.409
+offset_bottom = -145.866
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_q4tlb")
+theme_override_font_sizes/font_size = 45
+text = "Jorge precisa da sua ajuda!!!"
+
+[node name="BtCutscene2" type="Button" parent="."]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("7_885go")
+
+[node name="Sprite2D" type="Sprite2D" parent="BtCutscene2"]
+position = Vector2(975, 513)
+scale = Vector2(2.03, 1.81)
+texture = ExtResource("8_1rofe")
+
+[node name="Label" type="Label" parent="BtCutscene2"]
+layout_mode = 0
+offset_left = 922.0
+offset_top = 520.0
+offset_right = 1036.0
+offset_bottom = 552.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_q4tlb")
+theme_override_font_sizes/font_size = 30
+text = "CONTINUAR"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_1rofe")
+autoplay = true
+parameters/looping = false
+
+[connection signal="animation_finished" from="TextureRect/AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

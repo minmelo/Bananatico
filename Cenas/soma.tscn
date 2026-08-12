@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://bhgf3qylv5fu2"]
+
+[ext_resource type="Script" uid="uid://b2ywy6er7u6pg" path="res://soma.gd" id="1_hukyq"]
+[ext_resource type="Texture2D" uid="uid://3kt51pugo3pv" path="res://Assets/pixil-frame-0 (5).png" id="2_tqj7w"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_i5l0l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mj267"]
+size = Vector2(19.75, 19.75)
+
+[node name="Soma" type="Area2D"]
+script = ExtResource("1_hukyq")
+metadata/_edit_group_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_i5l0l")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(243, 103)
+texture = ExtResource("2_tqj7w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(241.125, 95.875)
+shape = SubResource("RectangleShape2D_mj267")

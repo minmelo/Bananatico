@@ -1,0 +1,103 @@
+[gd_scene load_steps=16 format=3 uid="uid://bwylcoy5l3p14"]
+
+[ext_resource type="Script" uid="uid://b0trcstubgyc4" path="res://Cenas/player.gd" id="1_eb2du"]
+[ext_resource type="Texture2D" uid="uid://i1ntyhds61vf" path="res://Assets/Sunny-land-forest-files/Sunny-land-forest-files/PNG/sprites/player/player-climb/player-climb-1.png" id="1_ftl5j"]
+[ext_resource type="Texture2D" uid="uid://chokkof45iusq" path="res://Assets/Sunny-land-forest-files/Sunny-land-forest-files/PNG/sprites/player/player-climb/player-climb-2.png" id="2_vjrqk"]
+[ext_resource type="Texture2D" uid="uid://dotgwl5gqdsii" path="res://Assets/Sunny-land-forest-files/Sunny-land-forest-files/PNG/sprites/player/player-climb/player-climb-3.png" id="3_8pbvk"]
+[ext_resource type="Texture2D" uid="uid://c7xt2r0qgqv8x" path="res://Assets/Sunny-land-forest-files/Sunny-land-forest-files/PNG/sprites/player/player-climb/player-climb-4.png" id="4_mruuw"]
+[ext_resource type="Texture2D" uid="uid://t85nlityf5yw" path="res://Assets/macaco/SpriteSheet macaco anda & pula.png" id="6_8vhvd"]
+[ext_resource type="Script" uid="uid://bqpvuif5ofvxn" path="res://Cenas/animated_sprite_2d.gd" id="13_gjny0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2nbm"]
+atlas = ExtResource("6_8vhvd")
+region = Rect2(0, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybr15"]
+atlas = ExtResource("6_8vhvd")
+region = Rect2(64, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4q8k4"]
+atlas = ExtResource("6_8vhvd")
+region = Rect2(128, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2enhl"]
+atlas = ExtResource("6_8vhvd")
+region = Rect2(192, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ruciq"]
+atlas = ExtResource("6_8vhvd")
+region = Rect2(256, 0, 64, 56)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sith1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ftl5j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_vjrqk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8pbvk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mruuw")
+}],
+"loop": true,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2nbm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybr15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4q8k4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2enhl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ruciq")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f88pr"]
+size = Vector2(22, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yk6xx"]
+size = Vector2(21, 21)
+
+[node name="player" type="CharacterBody2D"]
+collision_mask = 7
+script = ExtResource("1_eb2du")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_sith1")
+animation = &"idle"
+autoplay = "idle"
+script = ExtResource("13_gjny0")
+
+[node name="BodyCollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 5)
+shape = SubResource("RectangleShape2D_f88pr")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_yk6xx")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

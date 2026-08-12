@@ -1,0 +1,71 @@
+[gd_scene load_steps=8 format=3 uid="uid://cj7i4gt6k7wph"]
+
+[ext_resource type="Script" uid="uid://je0r37vjkfs4" path="res://control.gd" id="1_b1rrf"]
+[ext_resource type="Texture2D" uid="uid://cuojum5b433ki" path="res://Assets/macaco/IMG_5806.JPG" id="2_00dnc"]
+[ext_resource type="Texture2D" uid="uid://w3lofgur6su5" path="res://Assets/macaco/logo.png" id="3_00dnc"]
+[ext_resource type="Theme" uid="uid://doo02k7qmcr5j" path="res://botao.tres" id="4_0nw1j"]
+[ext_resource type="Texture2D" uid="uid://b6p0cvy370su7" path="res://Assets/macaco/Macaco Curioso pq ele é Burro e não sabe responder a questão na frente dele.png" id="5_0nw1j"]
+[ext_resource type="Texture2D" uid="uid://dofdpq0dyoja" path="res://Assets/macaco/Macaco Com Caderno.png" id="6_ubl30"]
+[ext_resource type="AudioStream" uid="uid://bovijdh8fculj" path="res://Assets/macaco/Sons/sons/Jak & Daxter Soundtrack - Track 01 - Naughty Dog.mp3" id="7_ubl30"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b1rrf")
+
+[node name="bg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_00dnc")
+expand_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -305.0
+offset_top = -328.0
+offset_right = 305.0
+offset_bottom = 328.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="logo" type="TextureRect" parent="VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("3_00dnc")
+expand_mode = 5
+
+[node name="jogar" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("4_0nw1j")
+text = "jogar"
+
+[node name="sair" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("4_0nw1j")
+text = "sair"
+
+[node name="MacacoCuriosoPqEleÉBurroENãoSabeResponderAQuestãoNaFrenteDele" type="Sprite2D" parent="VBoxContainer"]
+position = Vector2(-5, 442)
+scale = Vector2(1.04102, 1.08008)
+texture = ExtResource("5_0nw1j")
+
+[node name="MacacoComCaderno" type="Sprite2D" parent="."]
+position = Vector2(991, 424)
+texture = ExtResource("6_ubl30")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_ubl30")
+autoplay = true
+parameters/looping = false
+
+[connection signal="pressed" from="VBoxContainer/jogar" to="." method="_on_jogar_pressed"]
+[connection signal="pressed" from="VBoxContainer/sair" to="." method="_on_sair_pressed"]

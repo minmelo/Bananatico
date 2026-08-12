@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbbqqwrhq6cra"]
+
+[ext_resource type="Script" uid="uid://old1gxrtqj0f" path="res://mult.gd" id="1_8htjv"]
+[ext_resource type="Texture2D" uid="uid://m222xlnr1k0b" path="res://Assets/pixil-frame-0 (7).png" id="1_qbbpl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bfmm4"]
+size = Vector2(19.625, 20)
+
+[node name="Mult" type="Area2D"]
+script = ExtResource("1_8htjv")
+metadata/_edit_group_ = true
+
+[node name="PixilFrame0(7)" type="Sprite2D" parent="."]
+position = Vector2(546, 300)
+texture = ExtResource("1_qbbpl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(544, 293)
+shape = SubResource("RectangleShape2D_bfmm4")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]

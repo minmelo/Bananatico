@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://b5ejnf5ieeyg7"]
+
+[ext_resource type="Script" uid="uid://c5nij71er2t75" path="res://fase_chooser.gd" id="1_pbucc"]
+[ext_resource type="PackedScene" uid="uid://bhgf3qylv5fu2" path="res://Cenas/soma.tscn" id="2_exinq"]
+[ext_resource type="PackedScene" uid="uid://dqk87esxgu26h" path="res://Cenas/sub.tscn" id="3_jm5sw"]
+[ext_resource type="PackedScene" uid="uid://bbbqqwrhq6cra" path="res://Cenas/mult.tscn" id="4_mhxw5"]
+[ext_resource type="PackedScene" uid="uid://dhnrr8vx2ls83" path="res://Cenas/div.tscn" id="5_fnh66"]
+
+[node name="fase_chooser" type="Control" groups=["fase_chooser"]]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_pbucc")
+
+[node name="Soma" parent="." instance=ExtResource("2_exinq")]
+position = Vector2(196, 189)
+
+[node name="Sub" parent="." instance=ExtResource("3_jm5sw")]
+position = Vector2(-24, -8)
+
+[node name="Mult" parent="." instance=ExtResource("4_mhxw5")]
+position = Vector2(-40, -8)
+
+[node name="Div" parent="." instance=ExtResource("5_fnh66")]
+position = Vector2(-56, -8)

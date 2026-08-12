@@ -1,0 +1,89 @@
+[gd_scene load_steps=14 format=3 uid="uid://bf4il8vnh35vi"]
+
+[ext_resource type="Script" uid="uid://sadily4ckhwe" path="res://quiz_sub.gd" id="1_1dl26"]
+[ext_resource type="Script" uid="uid://cecgfacggnno5" path="res://option_a.gd" id="2_f86yd"]
+[ext_resource type="Texture2D" uid="uid://vi6k0mjglvhr" path="res://Assets/pixil-frame-0 (17).png" id="3_7wv0b"]
+[ext_resource type="Script" uid="uid://dw2yo7h7xg5de" path="res://option_b.gd" id="4_v6dl8"]
+[ext_resource type="Texture2D" uid="uid://b1prrumio26dw" path="res://pixil-frame-0 (14).png" id="5_d3iw1"]
+[ext_resource type="Script" uid="uid://b4nc0yk873uab" path="res://option_c.gd" id="6_ltere"]
+[ext_resource type="Texture2D" uid="uid://cinclqsvk045r" path="res://Assets/pixil-frame-0 (19).png" id="7_6n6ji"]
+[ext_resource type="Script" uid="uid://b8mi67s5kdmxp" path="res://option_d.gd" id="8_1vski"]
+[ext_resource type="Texture2D" uid="uid://cnrkpahbgdyvc" path="res://Assets/pixil-frame-0 (16).png" id="9_1dl26"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khupf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pl2sq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f0vm5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqkwq"]
+
+[node name="QuizSub" type="Node2D"]
+script = ExtResource("1_1dl26")
+
+[node name="NextLevelButton" type="Button" parent="."]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="QuestionLabel" type="Label" parent="."]
+offset_left = 499.0
+offset_top = 228.0
+offset_right = 539.0
+offset_bottom = 251.0
+
+[node name="OptionA" type="StaticBody2D" parent="."]
+position = Vector2(524, 300)
+script = ExtResource("2_f86yd")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="OptionA"]
+position = Vector2(-32, 2)
+texture = ExtResource("3_7wv0b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OptionA"]
+position = Vector2(-34, -5)
+shape = SubResource("RectangleShape2D_khupf")
+
+[node name="OptionB" type="StaticBody2D" parent="."]
+position = Vector2(540, 302)
+script = ExtResource("4_v6dl8")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="OptionB"]
+texture = ExtResource("7_6n6ji")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OptionB"]
+position = Vector2(-2, -7)
+shape = SubResource("RectangleShape2D_pl2sq")
+
+[node name="OptionC" type="StaticBody2D" parent="."]
+position = Vector2(397, 320)
+script = ExtResource("6_ltere")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="OptionC"]
+position = Vector2(192, -18)
+texture = ExtResource("5_d3iw1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OptionC"]
+position = Vector2(190, -25)
+shape = SubResource("RectangleShape2D_f0vm5")
+
+[node name="OptionD" type="StaticBody2D" parent="."]
+position = Vector2(638, 302)
+script = ExtResource("8_1vski")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="OptionD"]
+texture = ExtResource("9_1dl26")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OptionD"]
+position = Vector2(-2, -7)
+shape = SubResource("RectangleShape2D_aqkwq")
+
+[node name="AnswerTimer" type="Timer" parent="."]
+wait_time = 30.0
+
+[node name="TimerLabel" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0

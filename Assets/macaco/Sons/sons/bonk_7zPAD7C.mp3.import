@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b3jm4ll8i878l"
+path="res://.godot/imported/bonk_7zPAD7C.mp3-e1fbd20c0cd49f380f00da00c31d5291.mp3str"
+
+[deps]
+
+source_file="res://Material freeway/sons/bonk_7zPAD7C.mp3"
+dest_files=["res://.godot/imported/bonk_7zPAD7C.mp3-e1fbd20c0cd49f380f00da00c31d5291.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

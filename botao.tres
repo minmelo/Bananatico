@@ -1,0 +1,50 @@
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://doo02k7qmcr5j"]
+
+[ext_resource type="FontFile" uid="uid://bah1l2mobo3n5" path="res://Assets/macaco/milku/Milku.otf" id="1_qhtjt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ex6iu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u8w05"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kvx4f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qhtjt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qhtjt"]
+bg_color = Color(0.552941, 0.407843, 0.376471, 0.352941)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.552941, 0.407843, 0.376471, 0.368627)
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+
+[resource]
+default_font = ExtResource("1_qhtjt")
+default_font_size = 30
+Button/colors/font_color = Color(0.984314, 0.92549, 0.745098, 1)
+Button/colors/font_disabled_color = Color(0.984314, 0.92549, 0.745098, 1)
+Button/colors/font_focus_color = Color(0.984314, 0.92549, 0.745098, 1)
+Button/colors/font_hover_color = Color(0.984314, 0.92549, 0.745098, 1)
+Button/colors/font_hover_pressed_color = Color(0.984314, 0.92549, 0.745098, 1)
+Button/colors/font_outline_color = Color(0.552941, 0.407843, 0.376471, 1)
+Button/colors/font_pressed_color = Color(0.552941, 0.407843, 0.376471, 1)
+Button/constants/outline_size = 8
+Button/font_sizes/font_size = 42
+Button/fonts/font = ExtResource("1_qhtjt")
+Button/styles/disabled = SubResource("StyleBoxEmpty_ex6iu")
+Button/styles/hover = SubResource("StyleBoxEmpty_u8w05")
+Button/styles/hover_mirrored = null
+Button/styles/normal = SubResource("StyleBoxEmpty_kvx4f")
+Button/styles/pressed = null
+Label/colors/font_color = Color(0.984314, 0.92549, 0.745098, 1)
+Label/colors/font_outline_color = Color(0.552941, 0.407843, 0.376471, 1)
+Label/constants/outline_size = 6
+Label/constants/paragraph_spacing = 0
+Label/font_sizes/font_size = 22
+Label/styles/focus = SubResource("StyleBoxEmpty_qhtjt")
+LineEdit/colors/caret_color = Color(1, 1, 1, 1)
+LineEdit/colors/font_placeholder_color = Color(1, 1, 1, 0.6)
+LineEdit/colors/selection_color = Color(1, 1, 1, 0.694118)
+LineEdit/styles/normal = SubResource("StyleBoxFlat_qhtjt")
